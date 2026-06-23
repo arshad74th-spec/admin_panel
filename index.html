@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Studio Arshad — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" />
+<style>
+  :root{
+    --bg:#000;
+    --fg:#f3f0ff;
+    --muted:#a8a3c0;
+    --primary:#8C7AE6;
+    --accent:#9C88FF;
+    --deep:#6C5CE7;
+    --border:rgba(255,255,255,.08);
+    --border-strong:rgba(255,255,255,.14);
+    --card:rgba(24,18,46,.45);
+    --card-2:rgba(18,14,36,.7);
+    --danger:#ff5470;
+    --ok:#1dd1a1;
+    --gradient:linear-gradient(135deg,#8C7AE6 0%,#9C88FF 50%,#6C5CE7 100%);
+    --gradient-text:linear-gradient(135deg,#c9bbff 0%,#9C88FF 50%,#8C7AE6 100%);
+    --glow:0 0 40px rgba(140,122,230,.45),0 0 80px rgba(108,92,231,.25);
+    --glow-soft:0 8px 32px rgba(140,122,230,.35);
+    --shadow-glass:inset 0 1px 0 rgba(255,255,255,.07),0 20px 50px -20px rgba(0,0,0,.7);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 18% 0%,rgba(108,92,231,.35),transparent 50%),
+      radial-gradient(circle at 100% 100%,rgba(156,136,255,.25),transparent 55%),
+      #000;
+    background-attachment:fixed;
+  }
+  h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;letter-spacing:-.02em;font-weight:600;margin:0}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  input,textarea,select{font-family:inherit;color:inherit}
+  ::selection{background:rgba(156,136,255,.55);color:#fff}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#0a0612}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8C7AE6,#6C5CE7);border-radius:999px;border:2px solid #0a0612}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#9C88FF,#8C7AE6)}
+  html{scrollbar-color:#8C7AE6 #0a0612}
+
+  .gradient-text{background:var(--gradient-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .glass{background:var(--card);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--border);box-shadow:var(--shadow-glass);border-radius:var(--radius)}
+  .glass-strong{background:var(--card-2);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--border-strong);box-shadow:var(--shadow-glass);border-radius:var(--radius)}
+  .glow{box-shadow:var(--glow)}
+  .glow-soft{box-shadow:var(--glow-soft)}
+  .eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+
+  /* Layout */
+  .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+  @media (max-width:900px){.app{grid-template-columns:72px 1fr}}
+
+  /* Sidebar */
+  .sidebar{position:sticky;top:0;height:100vh;background:#050309;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:18px 14px;gap:18px;z-index:5}
+  .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;border-bottom:1px solid var(--border)}
+  .brand .logo{width:36px;height:36px;border-radius:11px;background:var(--gradient);display:grid;place-items:center;box-shadow:var(--glow-soft)}
+  .brand .logo svg{width:16px;height:16px;color:#fff}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1}
+  .brand-text .name{font-family:'Playfair Display',serif;font-size:15px;font-weight:600}
+  .brand-text .sub{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .nav-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(168,163,192,.7);padding:0 12px;margin-top:4px}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:500;color:rgba(243,240,255,.78);transition:all .2s}
+  .nav a:hover{background:rgba(255,255,255,.04);color:#fff}
+  .nav a.active{background:var(--gradient);color:#fff;box-shadow:0 4px 20px -6px rgba(140,122,230,.55)}
+  .nav a svg{width:16px;height:16px;flex-shrink:0}
+  .sidebar-foot{margin-top:auto;padding:12px;border-top:1px solid var(--border)}
+  .sidebar-foot .card{background:rgba(24,18,46,.5);border:1px solid var(--border);border-radius:12px;padding:12px}
+  .sidebar-foot .card p{margin:0;font-size:12px;color:var(--muted)}
+  .sidebar-foot .card .t{font-family:'Playfair Display',serif;font-size:14px;color:#fff;margin-bottom:2px}
+  @media (max-width:900px){
+    .sidebar{padding:14px 8px}
+    .brand-text,.nav a span,.nav-label,.sidebar-foot{display:none}
+    .nav a{justify-content:center;padding:11px}
+    .brand{justify-content:center}
+  }
+
+  /* Main */
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:14px;height:56px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(0,0,0,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .topbar .crumb{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .topbar .sep{width:1px;height:18px;background:rgba(255,255,255,.1)}
+  .topbar .spacer{flex:1}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--gradient);display:grid;place-items:center;font-weight:600;font-size:12px;color:#fff}
+  .content{padding:40px 32px;max-width:1180px;width:100%;margin:0 auto}
+  @media (max-width:700px){.content{padding:24px 16px}}
+
+  /* Page header */
+  .pagehead{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:36px}
+  .pagehead h1{font-size:clamp(32px,4vw,52px);font-weight:600;line-height:1.05;margin-top:10px}
+  .pagehead p{color:var(--muted);font-size:14px;max-width:520px;margin:8px 0 0}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:500;transition:all .2s;border:1px solid transparent;white-space:nowrap}
+  .btn svg{width:15px;height:15px}
+  .btn.hero{background:var(--gradient);color:#fff;box-shadow:0 8px 30px -8px rgba(140,122,230,.7)}
+  .btn.hero:hover{transform:translateY(-1px);box-shadow:0 12px 40px -8px rgba(156,136,255,.85)}
+  .btn.glass{background:rgba(255,255,255,.04);border-color:var(--border);backdrop-filter:blur(12px)}
+  .btn.glass:hover{background:rgba(255,255,255,.08);border-color:var(--border-strong)}
+  .btn.ghost{color:var(--muted)}
+  .btn.ghost:hover{color:#fff;background:rgba(255,255,255,.04)}
+  .btn.danger{color:var(--danger)}
+  .btn.danger:hover{background:rgba(255,84,112,.1)}
+  .btn.lg{padding:12px 20px;font-size:14px}
+  .btn.sm{padding:6px 10px;font-size:12px}
+  .btn.icon{padding:8px;width:32px;height:32px;justify-content:center}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:32px}
+  @media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.stats{grid-template-columns:1fr}}
+  .stat{position:relative;overflow:hidden;padding:22px}
+  .stat::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;top:-50px;right:-50px;opacity:.3;filter:blur(40px);background:var(--gradient)}
+  .stat .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .stat .lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .stat .ico{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:grid;place-items:center;color:var(--accent)}
+  .stat .ico svg{width:16px;height:16px}
+  .stat .v{font-family:'Playfair Display',serif;font-size:38px;font-weight:600;line-height:1;background:var(--gradient-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .hint{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* Cards / tables */
+  .card-hd{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.04)}
+  .card-hd h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:600}
+  .card-hd .sub{font-size:12px;color:var(--muted);margin-top:4px}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{text-align:left;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.05)}
+  thead th:first-child,tbody td:first-child{padding-left:22px}
+  thead th:last-child,tbody td:last-child{padding-right:22px}
+  tbody td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(243,240,255,.9)}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+  tbody tr:last-child td{border-bottom:0}
+  .sortbtn{display:inline-flex;align-items:center;gap:6px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
+  .sortbtn svg{width:11px;height:11px}
+  .sortbtn.active{color:#fff}
+  .thumb{display:flex;align-items:center;gap:12px}
+  .thumb img{width:60px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+  .thumb .meta{display:flex;flex-direction:column}
+  .thumb .meta .t{font-weight:500;color:#fff}
+  .thumb .meta .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .row-actions{display:inline-flex;gap:4px;justify-content:flex-end}
+  .right{text-align:right}
+
+  /* Badge */
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:500;border:1px solid transparent}
+  .badge.published{background:rgba(29,209,161,.12);color:#5eecbf;border-color:rgba(29,209,161,.25)}
+  .badge.draft{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--border)}
+
+  /* Form */
+  .form-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+  @media (max-width:900px){.form-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+  .field:last-child{margin-bottom:0}
+  .field label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px;justify-content:space-between}
+  .field .hint{font-size:10px;color:rgba(168,163,192,.7);text-transform:none;letter-spacing:0}
+  .input,.textarea,.select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:14px;outline:none;transition:all .15s;color:#fff}
+  .input:focus,.textarea:focus,.select:focus{border-color:var(--accent);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(156,136,255,.12)}
+  .textarea{resize:vertical;min-height:110px;font-family:inherit}
+  .select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8a3c0' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.two{grid-template-columns:1fr}}
+  .card-body{padding:22px}
+
+  /* Tag input */
+  .taglist{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+  .tag{display:inline-flex;align-items:center;gap:6px;background:rgba(156,136,255,.14);color:#dcd2ff;border:1px solid rgba(156,136,255,.25);padding:4px 6px 4px 10px;border-radius:999px;font-size:12px}
+  .tag button{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#dcd2ff;background:transparent;font-size:14px;line-height:1}
+  .tag button:hover{background:rgba(255,255,255,.1)}
+  .taglist input{flex:1;min-width:120px;background:transparent;border:0;outline:none;padding:6px 4px;font-size:14px;color:#fff}
+
+  /* Upload */
+  .upload{position:relative;aspect-ratio:4/3;border-radius:14px;border:1.5px dashed var(--border-strong);background:rgba(255,255,255,.02);display:grid;place-items:center;cursor:pointer;overflow:hidden;transition:all .2s}
+  .upload:hover{border-color:rgba(156,136,255,.6)}
+  .upload.drag{border-color:var(--accent);background:rgba(156,136,255,.06);box-shadow:var(--glow-soft)}
+  .upload .empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:24px}
+  .upload .empty .ico{width:48px;height:48px;border-radius:50%;background:var(--gradient);display:grid;place-items:center;box-shadow:var(--glow-soft)}
+  .upload .empty .ico svg{width:20px;height:20px;color:#fff}
+  .upload .empty p{margin:0;font-size:14px;font-weight:500}
+  .upload .empty small{color:var(--muted);font-size:11.5px}
+  .upload img{width:100%;height:100%;object-fit:cover}
+  .upload .overlay{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);font-size:12px;color:#fff}
+  .upload .overlay button{background:rgba(255,255,255,.12);padding:4px 10px;border-radius:6px;font-size:11px}
+  .upload .overlay button:hover{background:rgba(255,255,255,.22)}
+
+  /* Switch */
+  .switch-row{display:flex;justify-content:space-between;gap:14px;padding:14px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.02);cursor:pointer}
+  .switch-row .t{font-size:14px;font-weight:500}
+  .switch-row .s{font-size:12px;color:var(--muted);margin-top:3px}
+  .switch{position:relative;width:42px;height:24px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--border);transition:all .2s;flex-shrink:0}
+  .switch::after{content:"";position:absolute;left:2px;top:1px;width:18px;height:18px;border-radius:50%;background:#fff;transition:all .2s}
+  .switch.on{background:var(--gradient);border-color:transparent}
+  .switch.on::after{left:20px;background:#fff}
+
+  /* Settings grid */
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:900px){.settings-grid{grid-template-columns:1fr}}
+
+  /* Color picker */
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .swatch{position:relative;aspect-ratio:1;border-radius:14px;border:1px solid var(--border);transition:all .15s;cursor:pointer}
+  .swatch:hover{transform:scale(1.06)}
+  .swatch.on{box-shadow:0 0 0 2px #fff,0 0 28px -2px currentColor}
+  .swatch.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;font-size:18px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .swatch-hex{margin-top:14px;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.02);font-size:12px}
+  .swatch-hex .dot{width:22px;height:22px;border-radius:6px;border:1px solid var(--border)}
+  .swatch-hex code{font-family:ui-monospace,Menlo,monospace;color:var(--muted);text-transform:uppercase}
+
+  /* Search input in projects */
+  .search-wrap{position:relative}
+  .search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted)}
+  .search-wrap input{padding-left:34px;height:36px;width:240px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .filters .select{height:36px;padding-top:6px;padding-bottom:6px;width:140px}
+
+  /* Tabs / page switching */
+  .page{display:none}
+  .page.active{display:block;animation:in .35s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Toast */
+  .toast{position:fixed;bottom:24px;right:24px;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--card-2);border:1px solid var(--border-strong);backdrop-filter:blur(18px);box-shadow:var(--shadow-glass);font-size:13.5px;color:#fff;transform:translateY(20px);opacity:0;transition:all .25s}
+  .toast.show{opacity:1;transform:none}
+  .toast .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+
+  /* Modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+  .modal-bg.show{display:flex}
+  .modal{max-width:440px;width:100%;padding:24px}
+  .modal h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px}
+  .modal p{color:var(--muted);font-size:13.5px;margin:0 0 20px}
+  .modal-actions{display:flex;justify-content:flex-end;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z"/></svg></div>
+      <div class="brand-text"><span class="name">Studio Arshad</span><span class="sub">Admin</span></div>
+    </div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav">
+      <a href="#" data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Dashboard</span></a>
+      <a href="#" data-page="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Projects</span></a>
+      <a href="#" data-page="form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>New Project</span></a>
+      <a href="#" data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="card">
+        <div class="t">Welcome back</div>
+        <p>Manage your portfolio in one place.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <span class="crumb">Studio · <span id="crumb">Dashboard</span></span>
+      <div class="sep"></div>
+      <span class="crumb" style="color:#fff" id="crumb-title">Overview</span>
+      <div class="spacer"></div>
+      <div class="avatar">SM</div>
+    </div>
+
+    <div class="content">
+
+      <!-- ================== DASHBOARD ================== -->
+      <section class="page active" id="page-dashboard">
+        <div class="pagehead">
+          <div>
+            <div class="eyebrow">Dashboard</div>
+            <h1>Welcome back to <span class="gradient-text">your studio</span>.</h1>
+            <p>A quick look at portfolio activity, recent edits, and what needs your attention today.</p>
+          </div>
+          <div class="actions">
+            <button class="btn hero lg" onclick="go('form')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>New Project</button>
+            <button class="btn glass lg" onclick="go('projects')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>All Projects</button>
+            <button class="btn glass lg" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat glass">
+            <div class="row"><span class="lbl">Total Projects</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span></div>
+            <div class="v" id="stat-total">5</div><div class="hint">All time</div>
+          </div>
+          <div class="stat glass">
+            <div class="row"><span class="lbl">Published</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+            <div class="v" id="stat-pub">3</div><div class="hint">Live on site</div>
+          </div>
+          <div class="stat glass">
+            <div class="row"><span class="lbl">Drafts</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></span></div>
+            <div class="v" id="stat-draft">2</div><div class="hint">Awaiting review</div>
+          </div>
+          <div class="stat glass">
+            <div class="row"><span class="lbl">Monthly Views</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span></div>
+            <div class="v">24.8k</div><div class="hint">+12% vs last month</div>
+          </div>
+        </div>
+
+        <div class="glass">
+          <div class="card-hd">
+            <div>
+              <h3>Recent Projects</h3>
+              <div class="sub">Latest edits across your portfolio</div>
+            </div>
+            <button class="btn ghost sm" onclick="go('projects')">View all →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Project</th><th>Category</th><th>Client</th><th>Status</th><th class="right">Updated</th></tr></thead>
+              <tbody id="recent-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================== PROJECTS ================== -->
+      <section class="page" id="page-projects">
+        <div class="pagehead">
+          <div>
+            <div class="eyebrow">Library</div>
+            <h1>Projects</h1>
+            <p id="projects-meta">5 total · 3 published</p>
+          </div>
+          <button class="btn hero lg" onclick="go('form')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Add Project</button>
+        </div>
+
+        <div class="glass">
+          <div class="card-hd">
+            <h3>All Projects</h3>
+            <div class="filters">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="search" class="input" placeholder="Search title, client, tag…" />
+              </div>
+              <select id="filter-status" class="select">
+                <option value="all">All status</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><button class="sortbtn active" data-sort="title">Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></button></th>
+                  <th><button class="sortbtn" data-sort="category">Category <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></button></th>
+                  <th><button class="sortbtn" data-sort="client">Client <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></button></th>
+                  <th><button class="sortbtn" data-sort="year">Year <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></button></th>
+                  <th>Status</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="proj-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================== FORM ================== -->
+      <section class="page" id="page-form">
+        <div class="pagehead">
+          <div>
+            <button class="btn ghost sm" onclick="go('projects')" style="margin-bottom:6px">← Back to projects</button>
+            <h1 id="form-title">Create a <span class="gradient-text">new project</span></h1>
+          </div>
+          <div class="actions">
+            <button class="btn glass" onclick="go('projects')">Cancel</button>
+            <button class="btn hero lg" onclick="saveProject()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save project</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="glass card-body">
+            <h3 style="margin-bottom:20px;font-size:18px">Details</h3>
+            <div class="field">
+              <label>Title</label>
+              <input id="f-title" class="input" placeholder="Aurora Identity System" />
+            </div>
+            <div class="two">
+              <div class="field">
+                <label>Category</label>
+                <select id="f-category" class="select">
+                  <option value="">Select category</option>
+                  <option>Branding</option><option>Web Design</option><option>Product Design</option><option>Mobile</option><option>Art Direction</option><option>Motion</option><option>Editorial</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Client</label>
+                <input id="f-client" class="input" placeholder="Aurora Labs" />
+              </div>
+            </div>
+            <div class="field" style="max-width:180px">
+              <label>Year</label>
+              <input id="f-year" class="input" type="number" value="2024" />
+            </div>
+            <div class="field">
+              <label>Description</label>
+              <textarea id="f-desc" class="textarea" placeholder="A short description of the project, its goals, and your role…"></textarea>
+            </div>
+            <div class="field">
+              <label>Tags <span class="hint">Press Enter or comma to add</span></label>
+              <div class="taglist" id="taglist">
+                <input id="tag-input" placeholder="Identity, Motion…" />
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div class="glass card-body">
+              <h3 style="margin-bottom:16px;font-size:18px">Cover Image</h3>
+              <div class="upload" id="upload">
+                <div class="empty" id="upload-empty">
+                  <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+                  <p>Drop an image</p>
+                  <small>PNG, JPG up to 5MB · or paste a URL</small>
+                </div>
+                <img id="upload-img" style="display:none" />
+                <div class="overlay" id="upload-overlay" style="display:none">
+                  <span>Click or drop to replace</span>
+                  <button onclick="event.stopPropagation();clearImage()">Remove</button>
+                </div>
+              </div>
+              <input id="file-input" type="file" accept="image/*" style="display:none" />
+              <input id="image-url" class="input" placeholder="https://image-url.jpg" style="margin-top:10px;font-size:12px" />
+            </div>
+
+            <div class="glass card-body">
+              <h3 style="margin-bottom:16px;font-size:18px">Publishing</h3>
+              <div class="switch-row" onclick="togglePub(event)">
+                <div>
+                  <div class="t">Publish project</div>
+                  <div class="s">Visible on your portfolio site when on.</div>
+                </div>
+                <div class="switch" id="pub-switch"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================== SETTINGS ================== -->
+      <section class="page" id="page-settings">
+        <div class="pagehead">
+          <div>
+            <div class="eyebrow">Configuration</div>
+            <h1>Website <span class="gradient-text">settings</span></h1>
+            <p>Studio identity, contact channels, SEO defaults, and the accent that drives your portfolio palette.</p>
+          </div>
+          <button class="btn hero lg" onclick="toast('Settings saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>Save changes</button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="glass card-body">
+            <h3 style="margin-bottom:18px;font-size:18px">General</h3>
+            <div class="field"><label>Site name</label><input class="input" value="Studio Mira" /></div>
+            <div class="field"><label>Tagline</label><textarea class="textarea" rows="3">An independent design practice working at the edge of brand, motion, and product.</textarea></div>
+            <div class="field"><label>Location</label><input class="input" value="Brooklyn, NY" /></div>
+          </div>
+
+          <div class="glass card-body">
+            <h3 style="margin-bottom:18px;font-size:18px">Contact & Social</h3>
+            <div class="field"><label>Email</label><input class="input" type="email" value="hello@studiomira.co" /></div>
+            <div class="field"><label>Phone</label><input class="input" value="+1 (415) 555 0142" /></div>
+            <div class="two">
+              <div class="field"><label>Instagram</label><input class="input" value="studio.mira" /></div>
+              <div class="field"><label>Twitter / X</label><input class="input" value="studiomira" /></div>
+              <div class="field"><label>Dribbble</label><input class="input" value="studiomira" /></div>
+              <div class="field"><label>LinkedIn</label><input class="input" value="studio-mira" /></div>
+            </div>
+          </div>
+
+          <div class="glass card-body">
+            <h3 style="margin-bottom:6px;font-size:18px">Accent Color</h3>
+            <p style="color:var(--muted);font-size:12.5px;margin:0 0 18px">Drives buttons, highlights, and link states across your portfolio.</p>
+            <div class="swatches" id="swatches"></div>
+            <div class="swatch-hex"><span class="dot" id="hex-dot"></span><code id="hex-text">#8C7AE6</code></div>
+          </div>
+
+          <div class="glass card-body">
+            <h3 style="margin-bottom:18px;font-size:18px">SEO Meta</h3>
+            <div class="field"><label>Meta title</label><input class="input" value="Studio Mira — Independent Design Practice" /></div>
+            <div class="field"><label>Meta description</label><textarea class="textarea" rows="3">Studio Mira is a small design practice crafting brand systems, editorial sites, and product interfaces.</textarea></div>
+            <div class="field"><label>Keywords</label><input class="input" value="design studio, branding, web design, product design" /></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><span class="dot"></span><span id="toast-msg">Saved</span></div>
+
+<!-- Delete confirm -->
+<div class="modal-bg" id="confirm">
+  <div class="modal glass-strong">
+    <h3>Delete project?</h3>
+    <p id="confirm-text">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn glass" onclick="closeConfirm()">Cancel</button>
+      <button class="btn" style="background:var(--danger);color:#fff" id="confirm-ok">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- Data ----------
+const seed=[
+  {id:'p1',title:'Aurora Identity System',category:'Branding',client:'Aurora Labs',year:2024,description:'Full visual identity for a generative AI research lab.',tags:['Identity','Motion','Type'],image:'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=70',status:'published',updated:Date.now()-1000*60*60*24*2},
+  {id:'p2',title:'Noir Editorial',category:'Web Design',client:'Noir Magazine',year:2024,description:'Long-form editorial platform with cinematic typography.',tags:['Editorial','Web','Type'],image:'https://images.unsplash.com/photo-1635776062127-d379bfcba9f8?auto=format&fit=crop&w=900&q=70',status:'published',updated:Date.now()-1000*60*60*24*5},
+  {id:'p3',title:'Orbit Dashboard',category:'Product Design',client:'Orbit Finance',year:2023,description:'Dense, calm analytics dashboard for portfolio managers.',tags:['Product','Data Viz','SaaS'],image:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70',status:'draft',updated:Date.now()-1000*60*60*12},
+  {id:'p4',title:'Monolith',category:'Art Direction',client:'Monolith Studio',year:2023,description:'Art direction for a sculptural product launch.',tags:['Campaign','Print'],image:'https://images.unsplash.com/photo-1561070791-2526d30994b8?auto=format&fit=crop&w=900&q=70',status:'published',updated:Date.now()-1000*60*60*24*14},
+  {id:'p5',title:'Vapor.fm',category:'Mobile',client:'Vapor Audio',year:2024,description:'Minimalist mobile music client.',tags:['Mobile','Audio'],image:'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=900&q=70',status:'draft',updated:Date.now()-1000*60*30},
+];
+const ACCENTS=['#8C7AE6','#9C88FF','#6C5CE7','#F368E0','#48DBFB','#1DD1A1'];
+let state={projects:JSON.parse(JSON.stringify(seed)),accent:'#8C7AE6'};
+let sort={key:'title',dir:'asc'};
+let editing=null,currentTags=[],currentImage='';
+
+// ---------- Routing ----------
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+  const map={dashboard:'Dashboard',projects:'Projects',form:'New Project',settings:'Settings'};
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelector(`.nav a[data-page="${page}"]`).classList.add('active');
+  document.getElementById('crumb').textContent=map[page];
+  document.getElementById('crumb-title').textContent=editing&&page==='form'?'Edit Project':map[page];
+  if(page==='form'&&!editing) resetForm();
+  if(page==='dashboard') renderDashboard();
+  if(page==='projects') renderProjects();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();editing=null;go(a.dataset.page);}));
+
+// ---------- Helpers ----------
+function rel(ts){const d=Date.now()-ts,m=d/60000;if(m<1)return'just now';if(m<60)return Math.floor(m)+'m ago';const h=m/60;if(h<24)return Math.floor(h)+'h ago';return Math.floor(h/24)+'d ago'}
+function esc(s){return (s+'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+
+// ---------- Dashboard ----------
+function renderDashboard(){
+  const t=state.projects.length,p=state.projects.filter(x=>x.status==='published').length;
+  stat_total.textContent=t;stat_pub.textContent=p;stat_draft.textContent=t-p;
+  const recent=[...state.projects].sort((a,b)=>b.updated-a.updated).slice(0,5);
+  document.getElementById('recent-tbody').innerHTML=recent.map(p=>`
+    <tr>
+      <td><div class="thumb"><img src="${esc(p.image)}" alt=""><div class="meta"><span class="t">${esc(p.title)}</span><span class="s">${p.year}</span></div></div></td>
+      <td style="color:var(--muted)">${esc(p.category)}</td>
+      <td style="color:var(--muted)">${esc(p.client)}</td>
+      <td><span class="badge ${p.status}">${p.status}</span></td>
+      <td class="right" style="color:var(--muted);font-size:12px">${rel(p.updated)}</td>
+    </tr>`).join('');
+}
+
+// ---------- Projects ----------
+function renderProjects(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const s=document.getElementById('filter-status').value;
+  let list=state.projects.filter(p=>{
+    const ok=!q||p.title.toLowerCase().includes(q)||p.client.toLowerCase().includes(q)||p.tags.join(' ').toLowerCase().includes(q);
+    return ok && (s==='all'||p.status===s);
+  });
+  list.sort((a,b)=>{const av=a[sort.key],bv=b[sort.key];if(av===bv)return 0;return (av>bv?1:-1)*(sort.dir==='asc'?1:-1)});
+  document.getElementById('projects-meta').textContent=`${state.projects.length} total · ${state.projects.filter(p=>p.status==='published').length} published`;
+  const tb=document.getElementById('proj-tbody');
+  if(!list.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:48px">No projects match your filters.</td></tr>';return}
+  tb.innerHTML=list.map(p=>`
+    <tr>
+      <td><div class="thumb"><img src="${esc(p.image)}" alt=""><div class="meta"><span class="t">${esc(p.title)}</span><span class="s">${esc(p.tags.join(' · '))}</span></div></div></td>
+      <td style="color:var(--muted)">${esc(p.category)}</td>
+      <td style="color:var(--muted)">${esc(p.client)}</td>
+      <td style="color:var(--muted)">${p.year}</td>
+      <td><span class="badge ${p.status}">${p.status}</span></td>
+      <td class="right"><div class="row-actions">
+        <button class="btn icon ghost" title="Edit" onclick="editProject('${p.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+        <button class="btn icon danger" title="Delete" onclick="askDelete('${p.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></button>
+      </div></td>
+    </tr>`).join('');
+}
+document.getElementById('search').addEventListener('input',renderProjects);
+document.getElementById('filter-status').addEventListener('change',renderProjects);
+document.querySelectorAll('.sortbtn').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.sort;if(sort.key===k)sort.dir=sort.dir==='asc'?'desc':'asc';else{sort.key=k;sort.dir='asc'}
+  document.querySelectorAll('.sortbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProjects();
+}));
+
+// ---------- Delete ----------
+let deleteId=null;
+function askDelete(id){deleteId=id;const p=state.projects.find(x=>x.id===id);document.getElementById('confirm-text').innerHTML=`"<b>${esc(p.title)}</b>" will be permanently removed. This action cannot be undone.`;document.getElementById('confirm').classList.add('show')}
+function closeConfirm(){document.getElementById('confirm').classList.remove('show')}
+document.getElementById('confirm-ok').addEventListener('click',()=>{state.projects=state.projects.filter(p=>p.id!==deleteId);toast('Project deleted');closeConfirm();renderProjects()});
+
+// ---------- Form ----------
+function resetForm(){
+  editing=null;currentTags=[];currentImage='';
+  document.getElementById('form-title').innerHTML='Create a <span class="gradient-text">new project</span>';
+  ['f-title','f-client','f-desc','image-url'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('f-category').value='';
+  document.getElementById('f-year').value=new Date().getFullYear();
+  document.getElementById('pub-switch').classList.remove('on');
+  renderTags();renderImage();
+}
+function editProject(id){
+  const p=state.projects.find(x=>x.id===id);if(!p)return;editing=p.id;
+  document.getElementById('form-title').innerHTML=`Edit <span class="gradient-text">${esc(p.title)}</span>`;
+  document.getElementById('f-title').value=p.title;
+  document.getElementById('f-category').value=p.category;
+  document.getElementById('f-client').value=p.client;
+  document.getElementById('f-year').value=p.year;
+  document.getElementById('f-desc').value=p.description;
+  document.getElementById('image-url').value=p.image.startsWith('data:')?'':p.image;
+  document.getElementById('pub-switch').classList.toggle('on',p.status==='published');
+  currentTags=[...p.tags];currentImage=p.image;renderTags();renderImage();go('form');
+}
+function renderTags(){
+  const wrap=document.getElementById('taglist');
+  wrap.querySelectorAll('.tag').forEach(t=>t.remove());
+  const input=document.getElementById('tag-input');
+  currentTags.forEach(t=>{const el=document.createElement('span');el.className='tag';el.innerHTML=`${esc(t)}<button>×</button>`;el.querySelector('button').onclick=()=>{currentTags=currentTags.filter(x=>x!==t);renderTags()};wrap.insertBefore(el,input)});
+}
+document.getElementById('tag-input').addEventListener('keydown',e=>{
+  const v=e.target.value.trim().replace(/,$/,'');
+  if((e.key==='Enter'||e.key===',')&&v){e.preventDefault();if(!currentTags.includes(v))currentTags.push(v);e.target.value='';renderTags()}
+  else if(e.key==='Backspace'&&!e.target.value&&currentTags.length){currentTags.pop();renderTags()}
+});
+function renderImage(){
+  const img=document.getElementById('upload-img'),emp=document.getElementById('upload-empty'),ov=document.getElementById('upload-overlay');
+  if(currentImage){img.src=currentImage;img.style.display='block';emp.style.display='none';ov.style.display='flex'}
+  else{img.style.display='none';emp.style.display='flex';ov.style.display='none'}
+}
+function clearImage(){currentImage='';document.getElementById('image-url').value='';renderImage()}
+document.getElementById('upload').addEventListener('click',()=>document.getElementById('file-input').click());
+document.getElementById('file-input').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{currentImage=r.result;renderImage()};r.readAsDataURL(f)});
+['dragover','dragleave','drop'].forEach(ev=>document.getElementById('upload').addEventListener(ev,e=>{e.preventDefault();const u=document.getElementById('upload');if(ev==='dragover')u.classList.add('drag');else u.classList.remove('drag');if(ev==='drop'){const f=e.dataTransfer.files[0];if(f){const r=new FileReader();r.onload=()=>{currentImage=r.result;renderImage()};r.readAsDataURL(f)}}}));
+document.getElementById('image-url').addEventListener('input',e=>{if(e.target.value){currentImage=e.target.value;renderImage()}});
+function togglePub(e){e.preventDefault();document.getElementById('pub-switch').classList.toggle('on')}
+function saveProject(){
+  const title=document.getElementById('f-title').value.trim();
+  if(!title)return toast('Title is required',true);
+  const data={title,category:document.getElementById('f-category').value,client:document.getElementById('f-client').value,year:Number(document.getElementById('f-year').value)||2024,description:document.getElementById('f-desc').value,tags:[...currentTags],image:currentImage||'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=70',status:document.getElementById('pub-switch').classList.contains('on')?'published':'draft',updated:Date.now()};
+  if(editing){const i=state.projects.findIndex(p=>p.id===editing);state.projects[i]={...state.projects[i],...data};toast('Project updated')}
+  else{state.projects.unshift({id:'p'+Date.now(),...data});toast('Project created')}
+  editing=null;go('projects');
+}
+
+// ---------- Settings ----------
+function renderSwatches(){
+  document.getElementById('swatches').innerHTML=ACCENTS.map(c=>`<button class="swatch ${c===state.accent?'on':''}" style="background:${c};color:${c}" data-c="${c}" aria-label="${c}"></button>`).join('');
+  document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{state.accent=s.dataset.c;renderSwatches();document.getElementById('hex-dot').style.background=state.accent;document.getElementById('hex-text').textContent=state.accent}));
+  document.getElementById('hex-dot').style.background=state.accent;
+  document.getElementById('hex-text').textContent=state.accent;
+}
+
+// ---------- Toast ----------
+let toastT;
+function toast(m,err){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=m;t.querySelector('.dot').style.background=err?'var(--danger)':'var(--ok)';t.querySelector('.dot').style.boxShadow=err?'0 0 12px var(--danger)':'0 0 12px var(--ok)';t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+
+// ---------- Init ----------
+renderDashboard();renderProjects();renderSwatches();renderTags();renderImage();
+</script>
+</body>
+</html>
